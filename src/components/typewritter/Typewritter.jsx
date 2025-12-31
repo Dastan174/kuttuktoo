@@ -1,64 +1,34 @@
-import { useEffect, useState, useRef, useLayoutEffect } from "react";
-import { motion } from "framer-motion";
+"use client";
 import "./typewritter.css";
 
 export default function TypingFeather() {
-  const fullText =
-    "Сизди жана сиз жетектеген оздук курамынызды кирип келе жаткан Жаны 2026-жылыныздар менен чын дилимден куттуктайм!";
-  const [displayedText, setDisplayedText] = useState("");
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const cursorRef = useRef(null);
-  const textRef = useRef(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-
-  // Добавляем буквы
-  useEffect(() => {
-    if (currentIndex < fullText.length) {
-      const timeout = setTimeout(() => {
-        setDisplayedText((prev) => prev + fullText[currentIndex]);
-        setCurrentIndex((prev) => prev + 1);
-      }, 150);
-      return () => clearTimeout(timeout);
-    }
-  }, [currentIndex, fullText]);
-
-  // Обновляем координаты пера после каждого рендера
-  useLayoutEffect(() => {
-    if (cursorRef.current && textRef.current) {
-      const rect = cursorRef.current.getBoundingClientRect();
-      const textRect = textRef.current.getBoundingClientRect();
-
-      // Вычисляем позицию относительно контейнера текста
-      setCoords({
-        x: rect.left - textRect.left + rect.width / 2 + 20,
-        y: rect.top - textRect.top + rect.height / 2 - 30, // Поднимаем перо на 15px
-      });
-    }
-  }, [displayedText]);
-
   return (
     <div className="typing-container">
-      <div className="text-wrapper" ref={textRef}>
+      <div className="text-wrapper">
         <p className="typing-text">
-          {displayedText}
-          <span className="cursor-span" ref={cursorRef}></span>
-        </p>
+          <p className="typing-text">
+            Сизди жана сиз жетектеген оздук курамынызды, жана ошондой эле
+            урматтуу коллегаларды кирип келе жаткан Жаны 2026-жылыныздар менен
+            чын дилимден куттуктайм! Бул жыл ийгиликтердин, жаны
+            жетишкендиктердин жана кубанычтын жылы болсун.
+            <br />
+            <br />
+            Уй-булонузго амандык, ишинизге береке жана бекем ден соолук каалайм.
+            <br />
+            <br />
+            Жаны жылда ойлогон баардык жакшы тилектериниз орундалсын.
+          </p>
 
-        <motion.span
-          className="feather"
-          animate={{
-            x: coords.x,
-            y: coords.y,
-            rotate: [-10, 10, -10],
-          }}
-          transition={{
-            x: { type: "spring", stiffness: 150, damping: 20 },
-            y: { type: "spring", stiffness: 150, damping: 20 },
-            rotate: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
-          }}
-        >
-          ✍🏻
-        </motion.span>
+          <p className="typing-text signature">
+            Урматтоо менен,
+            <br />
+            Кыргыз Республикасынын Коргоо министрлигинин
+            <br />
+            маалыматтык системалар башкармалыгынын башчысы
+            <br />
+            полковник Успеев Элес Таразович
+          </p>
+        </p>
       </div>
     </div>
   );

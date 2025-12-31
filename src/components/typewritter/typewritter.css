@@ -1,43 +1,64 @@
-@import url(https://fonts.googleapis.com/css?family=PT+Serif:regular,italic,700,700italic);
+@import url("https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap");
+
+/* Основной контейнер */
 .typing-container {
   height: 100vh;
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #fff5fb;
-  padding: 20px 50px;
-  border-top: 20px solid #f1e6ea;
-  border-bottom: 20px solid #f1e6ea;
+  padding: 40px 20px;
+
+  /* Новогодний ночной фон */
+  background: radial-gradient(
+      circle at 20% 30%,
+      rgba(255, 255, 255, 0.08),
+      transparent 40%
+    ),
+    radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.08), transparent 45%),
+    linear-gradient(180deg, #0b132b 0%, #1c2541 50%, #0b132b 100%);
 }
 
+/* Обёртка */
 .text-wrapper {
   position: relative;
   max-width: 900px;
 }
 
+/* Основной текст */
 .typing-text {
   display: inline-block;
   white-space: pre-wrap;
   position: relative;
-  font-size: 32px;
-  font-family: "PT Serif", cursive;
-  line-height: 1.6;
-  margin: 0;
-  padding: 20px;
-  min-height: 200px;
-}
 
+  font-family: "PT Serif", serif;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+
+  color: #f8fafc;
+  margin: 0;
+  padding: 24px 32px;
+  min-height: 200px;
+
+  /* text-align: center; */
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.signature {
+  font-size: 16px;
+}
+/* Курсор */
 .cursor-span {
   display: inline-block;
   width: 2px;
-  height: 40px;
-  background-color: rgba(0, 0, 0, 0.3);
-  margin-left: 2px;
+  height: 1.2em;
+  background-color: rgba(248, 250, 252, 0.6);
+  margin-left: 4px;
   vertical-align: middle;
-  animation: blink 1s infinite;
+  animation: blink 1.2s infinite;
 }
 
+/* Моргание курсора */
 @keyframes blink {
   0%,
   50% {
@@ -48,20 +69,29 @@
     opacity: 0;
   }
 }
+
+/* Перо */
 .feather {
   position: absolute;
   display: inline-block;
-  font-size: 32px;
+  font-size: 28px;
   top: 0;
   left: 0;
+
+  color: #facc15; /* золото */
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.6));
   pointer-events: none;
 }
-@keyframes wiggle {
-  0%,
-  100% {
-    transform: rotate(-10deg);
+
+/* Адаптация под мобильные */
+@media (max-width: 768px) {
+  .typing-text {
+    font-size: 20px;
+    line-height: 1.6;
+    padding: 20px;
   }
-  50% {
-    transform: rotate(10deg);
+
+  .feather {
+    font-size: 22px;
   }
 }
